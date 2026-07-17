@@ -1,0 +1,35 @@
+# dismalCity
+
+> Self-hosted homelab: a six-node Proxmox VE 9 cluster (Debian Trixie) on a flat
+> 192.168.1.0/24 network, running AI/ML, automation/OT, infrastructure, security,
+> and monitoring workloads. Primary domain: dismalcity.local.
+
+This site is the machine-readable directory for the lab. Structured data is
+preferred over scraping the rendered HTML where possible.
+
+## Structured data
+- /data/machines.json — full inventory: every physical host, VM, and edge device,
+  with IP, role, services, dependencies, ports, and current status. Includes a
+  `current_physical_host` field that reflects live rehosting, distinct from the
+  originally planned `planned_physical_host`.
+- /data/services.json — dependency graph (nodes + directed edges) derived from
+  the same inventory, for anything that wants the service topology as data
+  rather than as a diagram.
+
+## Pages
+- /index.html — human-readable directory, grouped by cluster node
+- /network-topology.html — physical/overlay network diagram
+- /service-topology.html — logical service dependency diagram
+- /notes/ — markdown notes mirrored from the Obsidian vault on DSM-NOTES-01,
+  rendered to plain HTML on every sync
+
+## Known current state worth noting
+- DSM-C05 is down/degraded (boot drive imaging failure). Services originally
+  planned for it (DSM-VPN-01, DSM-VAULT-01, DSM-GIT-01, DSM-MON-01,
+  DSM-UPTIME-01) are temporarily rehosted onto DSM-C01 / DSM-C02.
+- AI/ML services (DSM-AI-01, DSM-AI-02, DSM-FLOWISE-01) run on DSM-C04, which
+  has no working GPU passthrough yet — inference is CPU-bound. A migration of
+  Ollama/AnythingLLM/Open-WebUI to Solaris (dual RTX 4070Ti) is in progress.
+- The network is intentionally flat (no VLANs) since the Fortigate F40 was
+  removed from the build. A VLAN migration plan is preserved in machines.json
+  under `planned_vlan` / `planned_vlan_ip` for future reference.

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Topology — dismalCity</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="dismalCity homelab service topology — auto-generated reference diagram.">
+</head>
+<body>
+<header class="topnav">
+  <div class="mark"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M3 9.5H29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 6.5C8 6.5 24 6.5 30 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 6.5V27M23 6.5V27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 13H23" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 2.5V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>dismalCity</span></div>
+  <nav>
+    <a href="index.html">Directory</a>
+    <a href="network-topology.html">Network Topology</a>
+    <a href="service-topology.html" aria-current="page">Service Topology</a>
+    <a href="/notes/">Vault Notes</a>
+    <a href="/data/machines.json">machines.json</a>
+  </nav>
+</header>
+<div class="hero">
+  <img class="banner" src="/assets/banner.png" alt="dismalCity" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'banner-fallback'}))">
+  <div class="hero-copy">
+    <p class="eyebrow">Logical Dependency Map</p>
+    <h1>Service Topology</h1>
+    <p class="lede">How data actually flows between services, grouped by function rather than by physical host. Full dependency edges (91 relationships across 38 machines) are available as structured data in <a href="/data/services.json">services.json</a> — this diagram shows the primary pipelines.</p>
+  </div>
+</div>
+<main>
+<section>
+<div class="diagram-wrap">
+<svg viewBox="0 0 1240 1020" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path class="edge-arrow" d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path fill="var(--red-bright)" d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+<text class="zone-label" x="20" y="30">Edge / OT</text>
+<g>
+<rect class="node-box" x="20" y="40" width="190" height="56" rx="3"/>
+<text class="node-title" x="115.0" y="62" text-anchor="middle">DSM-AGXN-01 / RPI-01</text>
+<text class="node-sub" x="115.0" y="78" text-anchor="middle">sensors → MQTT publish</text>
+</g>
+<g>
+<rect class="node-box" x="20" y="130" width="190" height="50" rx="3"/>
+<text class="node-title" x="115.0" y="152" text-anchor="middle">DSM-MQTT-01</text>
+<text class="node-sub" x="115.0" y="168" text-anchor="middle">Mosquitto :1883/8883</text>
+</g>
+<path class="edge" d="M 115 96 L 115 130" marker-end="url(#arrow)"/>
+<g>
+<rect class="node-box" x="20" y="220" width="190" height="60" rx="3"/>
+<text class="node-title" x="115.0" y="242" text-anchor="middle">DSM-AUTOMATION-01/02/03</text>
+<text class="node-sub" x="115.0" y="258" text-anchor="middle">Ignition + Node-RED</text>
+</g>
+<path class="edge" d="M 115 180 L 115 220" marker-end="url(#arrow)"/>
+<text class="zone-label" x="280" y="30">Data</text>
+<g>
+<rect class="node-box" x="280" y="130" width="190" height="50" rx="3"/>
+<text class="node-title" x="375.0" y="152" text-anchor="middle">DSM-INFLUX-01</text>
+<text class="node-sub" x="375.0" y="168" text-anchor="middle">time-series :8086</text>
+</g>
+<g>
+<rect class="node-box" x="280" y="220" width="190" height="60" rx="3"/>
+<text class="node-title" x="375.0" y="242" text-anchor="middle">DSM-MYSQL01-04</text>
+<text class="node-sub" x="375.0" y="258" text-anchor="middle">primary + 2 replicas + dev :3306</text>
+</g>
+<path class="edge" d="M 210 255 Q 245.0 245.0 280 155" marker-end="url(#arrow)"/>
+<path class="edge" d="M 210 255 L 280 245" marker-end="url(#arrow)"/>
+<text class="zone-label" x="540" y="30">Visualization / Web</text>
+<g>
+<rect class="node-box" x="540" y="40" width="190" height="56" rx="3"/>
+<text class="node-title" x="635.0" y="62" text-anchor="middle">DSM-PROXY-01</text>
+<text class="node-sub" x="635.0" y="78" text-anchor="middle">Nginx Proxy Manager :80/443/81</text>
+</g>
+<g>
+<rect class="node-box" x="540" y="130" width="190" height="56" rx="3"/>
+<text class="node-title" x="635.0" y="152" text-anchor="middle">DSM-GRAFANA-01/02</text>
+<text class="node-sub" x="635.0" y="168" text-anchor="middle">dashboards :3000</text>
+</g>
+<g>
+<rect class="node-box" x="540" y="220" width="190" height="60" rx="3"/>
+<text class="node-title" x="635.0" y="242" text-anchor="middle">DSM-WEB / WEBDEV</text>
+<text class="node-sub" x="635.0" y="258" text-anchor="middle">nginx :80/443</text>
+</g>
+<path class="edge" d="M 470 155 Q 505.0 166.5 540 158" marker-end="url(#arrow)"/>
+<path class="edge" d="M 470 245 L 540 250" marker-end="url(#arrow)"/>
+<path class="edge" d="M 635 96 L 635 130" marker-end="url(#arrow)"/>
+<path class="edge" d="M 635 186 L 635 220" marker-end="url(#arrow)"/>
+<text class="zone-label" x="800" y="30">AI / ML</text>
+<g>
+<rect class="node-box" x="800" y="40" width="190" height="60" rx="3"/>
+<text class="node-title" x="895.0" y="62" text-anchor="middle">DSM-AI-01</text>
+<text class="node-sub" x="895.0" y="78" text-anchor="middle">Ollama + Open-WebUI</text>
+<text class="node-sub" x="895.0" y="91" text-anchor="middle">(no GPU on C04 currently)</text>
+</g>
+<g>
+<rect class="node-box" x="800" y="130" width="190" height="56" rx="3"/>
+<text class="node-title" x="895.0" y="152" text-anchor="middle">DSM-AI-02</text>
+<text class="node-sub" x="895.0" y="168" text-anchor="middle">AnythingLLM (Obsidian RAG)</text>
+</g>
+<g>
+<rect class="node-box" x="800" y="220" width="190" height="56" rx="3"/>
+<text class="node-title" x="895.0" y="242" text-anchor="middle">DSM-FLOWISE-01</text>
+<text class="node-sub" x="895.0" y="258" text-anchor="middle">agent workflow builder</text>
+</g>
+<path class="edge" d="M 895 100 L 895 130" marker-end="url(#arrow)"/>
+<path class="edge" d="M 895 100 Q 940.0 204.0 985 248" marker-end="url(#arrow)"/>
+<path class="edge" d="M 730 68 Q 765.0 78.0 800 68" marker-end="url(#arrow)"/>
+<text class="zone-label" x="1030" y="30">Infra Services</text>
+<g>
+<rect class="node-box" x="1030" y="40" width="190" height="50" rx="3"/>
+<text class="node-title" x="1125.0" y="62" text-anchor="middle">DSM-GIT-01</text>
+<text class="node-sub" x="1125.0" y="78" text-anchor="middle">Gitea — on C02 (rehosted)</text>
+</g>
+<g>
+<rect class="node-box" x="1030" y="110" width="190" height="50" rx="3"/>
+<text class="node-title" x="1125.0" y="132" text-anchor="middle">DSM-VPN-01</text>
+<text class="node-sub" x="1125.0" y="148" text-anchor="middle">WireGuard — on C01 (rehosted)</text>
+</g>
+<g>
+<rect class="node-box" x="1030" y="180" width="190" height="50" rx="3"/>
+<text class="node-title" x="1125.0" y="202" text-anchor="middle">DSM-VAULT-01</text>
+<text class="node-sub" x="1125.0" y="218" text-anchor="middle">Vaultwarden — on C01 (rehosted)</text>
+</g>
+<g>
+<rect class="node-box" x="1030" y="250" width="190" height="60" rx="3"/>
+<text class="node-title" x="1125.0" y="272" text-anchor="middle">DSM-MON-01 / UPTIME-01</text>
+<text class="node-sub" x="1125.0" y="288" text-anchor="middle">Prometheus/Loki + Kuma — on C02 (rehosted)</text>
+</g>
+<path class="edge rehost" d="M 990 68 Q 1010.0 76.5 1030 65" marker-end="url(#arrowRed)"/>
+<text class="zone-label" x="20" y="350">Security / DMZ — DSM-C06</text>
+<g>
+<rect class="node-box" x="20" y="360" width="190" height="50" rx="3"/>
+<text class="node-title" x="115.0" y="382" text-anchor="middle">DSM-IDS-01</text>
+<text class="node-sub" x="115.0" y="398" text-anchor="middle">Suricata (host-local only, no SPAN)</text>
+</g>
+<g>
+<rect class="node-box" x="280" y="360" width="190" height="50" rx="3"/>
+<text class="node-title" x="375.0" y="382" text-anchor="middle">DSM-LOG-01</text>
+<text class="node-sub" x="375.0" y="398" text-anchor="middle">Graylog — GELF :12201 / syslog :514</text>
+</g>
+<g>
+<rect class="node-box" x="540" y="360" width="190" height="50" rx="3"/>
+<text class="node-title" x="635.0" y="382" text-anchor="middle">DSM-SCAN-01</text>
+<text class="node-sub" x="635.0" y="398" text-anchor="middle">OpenVAS / Greenbone</text>
+</g>
+<path class="edge" d="M 210 385 L 280 385" marker-end="url(#arrow)"/>
+<path class="edge" d="M 730 385 Q 697.0 405.0 664 385" marker-end="url(#arrow)"/>
+<text class="node-sub" x="450" y="450" fill="var(--grey)">All VMs → rsyslog :514 → DSM-LOG-01 (Phase 5.5 first-boot config)</text>
+</svg>
+</div>
+<div class="legend"><div class="item"><span class="swatch" style="background:var(--line-bright)"></span>Normal dependency</div><div class="item"><span class="swatch" style="background:var(--red-bright)"></span>Currently rehosted service</div></div>
+<div class="callout"><strong>Known bottleneck:</strong> DSM-AI-01 / DSM-AI-02 / DSM-FLOWISE-01 all run on DSM-C04, which has no functioning GPU passthrough yet — every LLM call is CPU-bound. A migration plan to run Ollama + AnythingLLM + Open-WebUI on Solaris (dual RTX 4070Ti) under a dedicated service user is included separately.</div>
+</section>
+</main>
+<footer>
+  <div class="foot-inner">
+    <span>dismalCity homelab &middot; dismalcity.local &middot; flat network 192.168.1.0/24</span>
+    <span><a href="/llms.txt">llms.txt</a> &middot; <a href="/robots.txt">robots.txt</a> &middot; <a href="/data/services.json">services.json</a></span>
+  </div>
+</footer>
+</body>
+</html>

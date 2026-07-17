@@ -1,0 +1,690 @@
+{
+  "generated_note": "Dependency graph derived from Machine DB depends_on / feeds_into fields.",
+  "nodes": [
+    {
+      "name": "Router",
+      "device_type": "Physical - Router",
+      "status": "Active",
+      "role": "WAN Gateway / NAT"
+    },
+    {
+      "name": "Fortigate-F40",
+      "device_type": "Physical - Firewall",
+      "status": "Removed / Decommissioned",
+      "role": "Firewall / VLAN Carrier / DNS"
+    },
+    {
+      "name": "Solaris",
+      "device_type": "Physical - Workstation",
+      "status": "Active",
+      "role": "Primary Admin Workstation / GPU Compute"
+    },
+    {
+      "name": "DSM-CMDR",
+      "device_type": "Physical - Workstation",
+      "status": "Active",
+      "role": "Admin Workstation / Command Center"
+    },
+    {
+      "name": "DSM-AGXN-01",
+      "device_type": "Physical - Edge Device",
+      "status": "Active",
+      "role": "ML Vision System / Edge AI / Arduino Data Collection"
+    },
+    {
+      "name": "DSM-RPI-01",
+      "device_type": "Physical - Edge Device",
+      "status": "Active",
+      "role": "Low-Power Test Platform / Remote Processing / Edge Vision"
+    },
+    {
+      "name": "DSM-C01",
+      "device_type": "Physical - ProxMox Node",
+      "status": "Active",
+      "role": "ProxMox Cluster Node \u2014 Automation / OT"
+    },
+    {
+      "name": "DSM-AUTOMATION-01",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "Ignition SCADA + Node-RED \u2014 Primary Automation Server"
+    },
+    {
+      "name": "DSM-AUTOMATION-02",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "Automation Server \u2014 Secondary Production"
+    },
+    {
+      "name": "DSM-AUTOMATION-03",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "Automation Server \u2014 Development"
+    },
+    {
+      "name": "DSM-MQTT-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "MQTT Broker \u2014 IoT/OT Bridge"
+    },
+    {
+      "name": "DSM-C02",
+      "device_type": "Physical - ProxMox Node",
+      "status": "Active",
+      "role": "ProxMox Cluster Node \u2014 Visualization + Web"
+    },
+    {
+      "name": "DSM-GRAFANA-01",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "Primary Grafana Visualization Server"
+    },
+    {
+      "name": "DSM-GRAFANA-02",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "Secondary Grafana Visualization Server"
+    },
+    {
+      "name": "DSM-WEB",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "Production Web Server"
+    },
+    {
+      "name": "DSM-WEBDEV",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "Development Web Server"
+    },
+    {
+      "name": "DSM-PROXY-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "Reverse Proxy + SSL Termination"
+    },
+    {
+      "name": "DSM-C03",
+      "device_type": "Physical - ProxMox Node",
+      "status": "Active",
+      "role": "ProxMox Cluster Node \u2014 Databases"
+    },
+    {
+      "name": "DSM-MYSQL01",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "MySQL Primary Database"
+    },
+    {
+      "name": "DSM-MYSQL02",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "MySQL Replica \u2014 Secondary"
+    },
+    {
+      "name": "DSM-MYSQL03",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "MySQL Replica \u2014 Tertiary"
+    },
+    {
+      "name": "DSM-MYSQL04",
+      "device_type": "VM",
+      "status": "Active",
+      "role": "MySQL Development Database"
+    },
+    {
+      "name": "DSM-INFLUX-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "InfluxDB Time-Series Database"
+    },
+    {
+      "name": "DSM-C04",
+      "device_type": "Physical - ProxMox Node",
+      "status": "Active",
+      "role": "ProxMox Cluster Node \u2014 AI / ML"
+    },
+    {
+      "name": "DSM-AI-01",
+      "device_type": "VM",
+      "status": "Active \u2014 Setup Required",
+      "role": "Local LLM Inference \u2014 Ollama + Open-WebUI"
+    },
+    {
+      "name": "DSM-AI-02",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "Obsidian RAG + AnythingLLM"
+    },
+    {
+      "name": "DSM-FLOWISE-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "AI Agent Workflow Builder \u2014 Flowise"
+    },
+    {
+      "name": "DSM-C05",
+      "device_type": "Physical - ProxMox Node",
+      "status": "Down / Degraded (boot drive imaging failures)",
+      "role": "ProxMox Cluster Node \u2014 Infrastructure Services"
+    },
+    {
+      "name": "DSM-GIT-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "Self-Hosted Git + CI/CD \u2014 Gitea"
+    },
+    {
+      "name": "DSM-VPN-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "WireGuard VPN \u2014 Remote Lab Access"
+    },
+    {
+      "name": "DSM-VAULT-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "Secrets Manager \u2014 Vaultwarden (Bitwarden-compat)"
+    },
+    {
+      "name": "DSM-MON-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "Observability Stack \u2014 Prometheus + Loki + Alertmanager"
+    },
+    {
+      "name": "DSM-UPTIME-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "Service Health Dashboard \u2014 Uptime Kuma"
+    },
+    {
+      "name": "DSM-C06",
+      "device_type": "Physical - ProxMox Node",
+      "status": "Recommended",
+      "role": "ProxMox Cluster Node \u2014 Security / DMZ (6th Physical Node)"
+    },
+    {
+      "name": "DSM-IDS-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "Network IDS/IPS \u2014 Suricata"
+    },
+    {
+      "name": "DSM-LOG-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "SIEM + Log Aggregation \u2014 Graylog"
+    },
+    {
+      "name": "DSM-SCAN-01",
+      "device_type": "VM",
+      "status": "Recommended",
+      "role": "Vulnerability Scanner \u2014 OpenVAS / Greenbone"
+    },
+    {
+      "name": "newt-python.ts.net",
+      "device_type": "Cloud Service DNS",
+      "status": "Active \u2014 Setup Required",
+      "role": "VPN NAS"
+    }
+  ],
+  "edges": [
+    {
+      "from": "Solaris",
+      "to": "DSM-CMDR",
+      "relation": "feeds"
+    },
+    {
+      "from": "Solaris",
+      "to": "DSM-C04",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-CMDR",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-CMDR",
+      "to": "DSM-C01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MQTT-01",
+      "to": "DSM-AGXN-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AGXN-01",
+      "to": "DSM-MQTT-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AGXN-01",
+      "to": "DSM-INFLUX-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MQTT-01",
+      "to": "DSM-RPI-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-RPI-01",
+      "to": "DSM-MQTT-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C01",
+      "to": "DSM-AUTOMATION-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C01",
+      "to": "DSM-AUTOMATION-02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C01",
+      "to": "DSM-AUTOMATION-03",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C01",
+      "to": "DSM-MQTT-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MQTT-01",
+      "to": "DSM-AUTOMATION-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL01",
+      "to": "DSM-AUTOMATION-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-INFLUX-01",
+      "to": "DSM-AUTOMATION-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AUTOMATION-01",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AUTOMATION-01",
+      "to": "DSM-MYSQL01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AUTOMATION-01",
+      "to": "DSM-INFLUX-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MQTT-01",
+      "to": "DSM-AUTOMATION-02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL01",
+      "to": "DSM-AUTOMATION-02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AUTOMATION-02",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AUTOMATION-02",
+      "to": "DSM-MYSQL01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MQTT-01",
+      "to": "DSM-AUTOMATION-03",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL04",
+      "to": "DSM-AUTOMATION-03",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AUTOMATION-03",
+      "to": "DSM-MYSQL04",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MQTT-01",
+      "to": "DSM-INFLUX-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MQTT-01",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C02",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C02",
+      "to": "DSM-GRAFANA-02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C02",
+      "to": "DSM-WEB",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C02",
+      "to": "DSM-PROXY-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL01",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-INFLUX-01",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MON-01",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-GRAFANA-01",
+      "to": "DSM-CMDR",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-GRAFANA-01",
+      "to": "DSM-PROXY-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL01",
+      "to": "DSM-GRAFANA-02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-INFLUX-01",
+      "to": "DSM-GRAFANA-02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-GRAFANA-02",
+      "to": "DSM-CMDR",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-PROXY-01",
+      "to": "DSM-WEB",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL01",
+      "to": "DSM-WEB",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-WEB",
+      "to": "DSM-PROXY-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-PROXY-01",
+      "to": "DSM-WEBDEV",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL04",
+      "to": "DSM-WEBDEV",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-WEBDEV",
+      "to": "DSM-WEB",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-PROXY-01",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-PROXY-01",
+      "to": "DSM-AI-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-PROXY-01",
+      "to": "DSM-GIT-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-PROXY-01",
+      "to": "DSM-UPTIME-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C03",
+      "to": "DSM-MYSQL01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C03",
+      "to": "DSM-MYSQL02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C03",
+      "to": "DSM-MYSQL03",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C03",
+      "to": "DSM-MYSQL04",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C03",
+      "to": "DSM-INFLUX-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-WEB",
+      "to": "DSM-MYSQL01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-GRAFANA-01",
+      "to": "DSM-MYSQL01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL01",
+      "to": "DSM-MYSQL02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL01",
+      "to": "DSM-MYSQL03",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL02",
+      "to": "DSM-GRAFANA-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-WEB",
+      "to": "DSM-MYSQL04",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-RPI-01",
+      "to": "DSM-INFLUX-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C04",
+      "to": "DSM-AI-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C04",
+      "to": "DSM-AI-02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C04",
+      "to": "DSM-FLOWISE-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AI-02",
+      "to": "DSM-AI-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AI-01",
+      "to": "DSM-FLOWISE-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AI-01",
+      "to": "DSM-AI-02",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AI-01",
+      "to": "DSM-PROXY-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-MYSQL01",
+      "to": "DSM-FLOWISE-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AUTOMATION-01",
+      "to": "DSM-FLOWISE-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-FLOWISE-01",
+      "to": "DSM-PROXY-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C05",
+      "to": "DSM-GIT-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C05",
+      "to": "DSM-VPN-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C05",
+      "to": "DSM-VAULT-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C05",
+      "to": "DSM-MON-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C05",
+      "to": "DSM-UPTIME-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-WEB",
+      "to": "DSM-GIT-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-AUTOMATION-03",
+      "to": "DSM-GIT-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-GIT-01",
+      "to": "DSM-WEB",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-GIT-01",
+      "to": "DSM-AUTOMATION-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-GIT-01",
+      "to": "DSM-AI-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-PROXY-01",
+      "to": "DSM-VAULT-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-GRAFANA-01",
+      "to": "DSM-MON-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C06",
+      "to": "DSM-IDS-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C06",
+      "to": "DSM-LOG-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-C06",
+      "to": "DSM-SCAN-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-IDS-01",
+      "to": "DSM-LOG-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-LOG-01",
+      "to": "DSM-CMDR",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-SCAN-01",
+      "to": "DSM-LOG-01",
+      "relation": "feeds"
+    },
+    {
+      "from": "DSM-SCAN-01",
+      "to": "DSM-CMDR",
+      "relation": "feeds"
+    }
+  ]
+}

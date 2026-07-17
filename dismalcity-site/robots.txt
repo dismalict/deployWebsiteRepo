@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: http://dsm-web.dismalcity.local/sitemap.xml

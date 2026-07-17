@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Topology — dismalCity</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="dismalCity homelab network topology — auto-generated reference diagram.">
+</head>
+<body>
+<header class="topnav">
+  <div class="mark"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M3 9.5H29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 6.5C8 6.5 24 6.5 30 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 6.5V27M23 6.5V27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 13H23" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 2.5V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>dismalCity</span></div>
+  <nav>
+    <a href="index.html">Directory</a>
+    <a href="network-topology.html" aria-current="page">Network Topology</a>
+    <a href="service-topology.html">Service Topology</a>
+    <a href="/notes/">Vault Notes</a>
+    <a href="/data/machines.json">machines.json</a>
+  </nav>
+</header>
+<div class="hero">
+  <img class="banner" src="/assets/banner.png" alt="dismalCity" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'banner-fallback'}))">
+  <div class="hero-copy">
+    <p class="eyebrow">Physical & Overlay Layout</p>
+    <h1>Network Topology</h1>
+    <p class="lede">Flat 192.168.1.0/24 behind a single consumer router — no Fortigate, no VLANs. Dashed red lines show the current DSM-C05 rehost state: services that were designed to run there are temporarily running on DSM-C01 / DSM-C02 while its boot drive issue is unresolved.</p>
+  </div>
+</div>
+<main>
+<section>
+<div class="diagram-wrap">
+<svg viewBox="0 0 1240 900" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path class="edge-arrow" d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path fill="var(--red-bright)" d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+<text class="zone-label" x="20" y="24">WAN</text>
+<g>
+<rect class="node-box" x="540" y="20" width="160" height="44" rx="3"/>
+<text class="node-title" x="620.0" y="42" text-anchor="middle">Internet / ISP</text>
+<text class="node-sub" x="620.0" y="58" text-anchor="middle">Cox modem uplink</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 620 64 L 620 100"/>
+<g>
+<rect class="node-box" x="500" y="100" width="240" height="60" rx="3"/>
+<text class="node-title" x="620.0" y="122" text-anchor="middle">Router — 192.168.1.1</text>
+<text class="node-sub" x="620.0" y="138" text-anchor="middle">Sole gateway · DHCP .150-.250 · NAT</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 620 160 L 620 196"/>
+<g>
+<rect class="node-box" x="460" y="196" width="320" height="56" rx="3"/>
+<text class="node-title" x="620.0" y="218" text-anchor="middle">Unmanaged Switch (8-port)</text>
+<text class="node-sub" x="620.0" y="234" text-anchor="middle">Flat L2 · no VLAN tagging · port-mirror candidate for IDS</text>
+</g>
+<rect class="zone-box" x="10" y="270" width="1220" height="150"/>
+<text class="zone-label" x="20" y="262">Admin &amp; Edge Devices — flat 192.168.1.0/24</text>
+<g>
+<rect class="node-box" x="40" y="300" width="220" height="64" rx="3"/>
+<text class="node-title" x="150.0" y="322" text-anchor="middle">DSM-CMDR</text>
+<text class="node-sub" x="150.0" y="338" text-anchor="middle">192.168.1.11 · Windows 11</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 150.0 300 Q 150.0 246.0 150.0 252"/>
+<g>
+<rect class="node-box" x="240" y="300" width="220" height="64" rx="3"/>
+<text class="node-title" x="350.0" y="322" text-anchor="middle">Solaris</text>
+<text class="node-sub" x="350.0" y="338" text-anchor="middle">192.168.1.10 · Win11/Ubuntu · 2x RTX 4070Ti</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 350.0 300 Q 350.0 246.0 350.0 252"/>
+<g>
+<rect class="node-box" x="500" y="300" width="220" height="64" rx="3"/>
+<text class="node-title" x="610.0" y="322" text-anchor="middle">DSM-AGXN-01</text>
+<text class="node-sub" x="610.0" y="338" text-anchor="middle">192.168.1.30 · Jetson AGX Orin</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 610.0 300 Q 610.0 246.0 610.0 252"/>
+<g>
+<rect class="node-box" x="700" y="300" width="220" height="64" rx="3"/>
+<text class="node-title" x="810.0" y="322" text-anchor="middle">DSM-RPI-01</text>
+<text class="node-sub" x="810.0" y="338" text-anchor="middle">192.168.1.31 · Pi 5</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 810.0 300 Q 810.0 246.0 810.0 252"/>
+<g>
+<rect class="node-box" x="940" y="300" width="260" height="64" rx="3"/>
+<text class="node-title" x="1070.0" y="322" text-anchor="middle">DSM-VPN-01 clients</text>
+<text class="node-sub" x="1070.0" y="338" text-anchor="middle">WireGuard / Tailscale peers</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 1070.0 300 Q 1070.0 246.0 1070.0 252"/>
+<path class="edge" marker-end="url(#arrow)" d="M 620 252 L 620 300"/>
+<rect class="zone-box" x="10" y="430" width="1220" height="150"/>
+<text class="zone-label" x="20" y="422">ProxMox Cluster — dismalcity-cluster (6 nodes, vmbr0 flat bridge each)</text>
+<g>
+<rect class="node-box" x="20" y="470" width="190" height="68" rx="3"/>
+<text class="node-title" x="115.0" y="492" text-anchor="middle">DSM-C01</text>
+<text class="node-sub" x="115.0" y="508" text-anchor="middle">192.168.1.21</text>
+<text class="node-sub" x="115.0" y="521" text-anchor="middle">local-lvm · Tailscale subnet router</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 115 316 L 115 470"/>
+<g>
+<rect class="node-box" x="220" y="470" width="190" height="68" rx="3"/>
+<text class="node-title" x="315.0" y="492" text-anchor="middle">DSM-C02</text>
+<text class="node-sub" x="315.0" y="508" text-anchor="middle">192.168.1.22</text>
+<text class="node-sub" x="315.0" y="521" text-anchor="middle">tank ZFS · GPU</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 315 316 L 315 470"/>
+<g>
+<rect class="node-box" x="420" y="470" width="190" height="68" rx="3"/>
+<text class="node-title" x="515.0" y="492" text-anchor="middle">DSM-C03</text>
+<text class="node-sub" x="515.0" y="508" text-anchor="middle">192.168.1.23</text>
+<text class="node-sub" x="515.0" y="521" text-anchor="middle">tank ZFS</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 515 316 L 515 470"/>
+<g>
+<rect class="node-box" x="620" y="470" width="190" height="68" rx="3"/>
+<text class="node-title" x="715.0" y="492" text-anchor="middle">DSM-C04</text>
+<text class="node-sub" x="715.0" y="508" text-anchor="middle">192.168.1.24</text>
+<text class="node-sub" x="715.0" y="521" text-anchor="middle">local-lvm · GPU · primary AI node</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 715 316 L 715 470"/>
+<g>
+<rect class="node-box down" x="820" y="470" width="190" height="68" rx="3"/>
+<text class="node-title" x="915.0" y="492" text-anchor="middle">DSM-C05</text>
+<text class="node-sub" x="915.0" y="508" text-anchor="middle">192.168.1.25</text>
+<text class="node-sub" x="915.0" y="521" text-anchor="middle">DOWN — boot drive imaging failure</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 915 316 L 915 470"/>
+<g>
+<rect class="node-box" x="1020" y="470" width="190" height="68" rx="3"/>
+<text class="node-title" x="1115.0" y="492" text-anchor="middle">DSM-C06</text>
+<text class="node-sub" x="1115.0" y="508" text-anchor="middle">192.168.1.26</text>
+<text class="node-sub" x="1115.0" y="521" text-anchor="middle">tank ZFS · security/logging</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 1115 316 L 1115 470"/>
+<path class="edge rehost" d="M 915 504 Q 535.0 581.0 155 538"/>
+<path class="edge rehost" d="M 915 504 Q 635.0 561.0 355 538"/>
+<text class="node-sub" x="455.0" y="590" fill="var(--red-bright)">VPN-01 + VAULT-01 → C01</text>
+<text class="node-sub" x="625.0" y="606" fill="var(--red-bright)">GIT-01 + MON-01 + UPTIME-01 → C02</text>
+<g>
+<rect class="node-box" x="20" y="640" width="300" height="60" rx="3"/>
+<text class="node-title" x="170.0" y="662" text-anchor="middle">Tailscale Overlay</text>
+<text class="node-sub" x="170.0" y="678" text-anchor="middle">newt-python.ts.net · C01 = sole subnet router</text>
+</g>
+<path class="edge" marker-end="url(#arrow)" d="M 115 538 Q 115.0 609.0 115 640"/>
+</svg>
+</div>
+<div class="legend"><div class="item"><span class="swatch" style="background:var(--bg-panel-2)"></span>Healthy node/device</div><div class="item"><span class="swatch" style="background:rgba(176,32,31,0.25)"></span>Down / degraded</div><div class="item"><span class="swatch" style="background:var(--line-bright)"></span>Normal link</div><div class="item"><span class="swatch" style="background:var(--red-bright)"></span>Rehost / temporary link</div></div>
+<div class="callout"><strong>Future VLAN migration:</strong> the original Fortigate-based design (VLAN 10/15/20/25/30 with inter-VLAN ACLs and a SPAN port for IDS) is preserved as the long-term target. See the Machine DB <code>planned_vlan</code> / <code>planned_vlan_ip</code> fields for the full re-IP map when a firewall is back in place.</div>
+</section>
+</main>
+<footer>
+  <div class="foot-inner">
+    <span>dismalCity homelab &middot; dismalcity.local &middot; flat network 192.168.1.0/24</span>
+    <span><a href="/llms.txt">llms.txt</a> &middot; <a href="/robots.txt">robots.txt</a> &middot; <a href="/data/services.json">services.json</a></span>
+  </div>
+</footer>
+</body>
+</html>
